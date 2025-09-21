@@ -1,0 +1,29 @@
+.manual-panel {
+  padding: 20px;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.control-buttons button {
+  flex: 1 1 150px;
+  padding: 10px;
+  background-color: #444;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.control-buttons button:hover {
+  background-color: #42b883;
+}

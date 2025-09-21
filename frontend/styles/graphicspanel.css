@@ -1,0 +1,234 @@
+/* === Graphics Panel Container === */
+.graphics-panel {
+  padding: 20px;
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  color: #fff;
+}
+
+/* === Headings & Text === */
+.graphics-panel h2,
+.graphics-panel h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.graphics-panel p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* === Created Graphics Grid === */
+.graphics-created {
+  margin-bottom: 2rem;
+}
+
+.graphics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* === Graphic Card === */
+.graphic-card {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.graphic-card:hover {
+  transform: scale(1.02);
+}
+
+.graphic-card h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.graphic-card p {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.preview-box {
+  margin: 0.5rem 0;
+  background-color: #121212;
+  border-radius: 4px;
+  padding: 0.5rem;
+  text-align: center;
+  color: #f0f0f0;
+}
+
+/* === Button Row === */
+.button-row {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.button-row button {
+  padding: 0.4rem 0.8rem;
+  background-color: #444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button-row button:hover {
+  background-color: #666;
+}
+
+/* === Subcount Box === */
+.kick-subcount-box {
+  display: inline-block;
+  min-width: 200px;
+  transition: all 0.3s ease;
+}
+
+/* === Leaderboard Styling === */
+.leaderboard-preview {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #121212;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.leaderboard-preview.transparent {
+  background-color: transparent;
+}
+
+.leaderboard-preview.bordered {
+  border: 2px solid #42b883;
+}
+
+.leaderboard-preview div {
+  margin-bottom: 0.5rem;
+}
+
+.leaderboard-heading {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.gifter-entry {
+  width: 100%;
+  text-align: center;
+  padding: 0.3rem 0;
+  line-height: 1.2;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+/* === Transitions === */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.accordion-section {
+  margin-bottom: 1.5rem;
+}
+
+.accordion-section button {
+  background-color: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.accordion-section button:hover {
+  background-color: #444;
+}
+
+.control-group {
+  margin-bottom: 2rem;
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.control-group input,
+.control-group select {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+.button-row button,
+.accordion-section button,
+.control-group button {
+  padding: 0.5rem 1rem;
+  background-color: #42b883;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-row button:hover,
+.accordion-section button:hover,
+.control-group button:hover {
+  background-color: #369f6b;
+}
+
+.form-heading {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #42b883;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.form-error {
+  color: #ff4d4d;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+.form-error {
+  color: #ff4d4d;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}

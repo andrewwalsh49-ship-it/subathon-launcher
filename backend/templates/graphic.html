@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ config.label }}</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: {{ 'transparent' if config.get('transparent_bg') else config.get('bg_color', '#000') }};
+      font-family: {{ config.get('font_family', 'Arial') }};
+      color: {{ config.get('text_color', '#fff') }};
+    }
+
+    .graphic-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100vw;
+      height: 100vh;
+      padding: {{ config.get('padding', '10px') }};
+      font-size: {{ config.get('font_size', '24px') }};
+      text-align: {{ config.get('alignment', 'center') }};
+      border: {% if config.get('border_enabled') or config.get('show_border') %}2px {{ config.get('border_style', 'solid') }} {{ config.get('border_color', '#fff') }}{% else %}none{% endif %};
+      border-radius: {{ config.get('border_radius', '0px') }};
+      box-shadow: {% if config.get('box_shadow') %}0 0 10px rgba(0,0,0,0.5){% else %}none{% endif %};
+    }
+
+    .pulse {
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .fade-in {
+      animation: fadeIn {{ config.get('animation_duration', 500) }}ms ease {{ config.get('animation_delay', 0) }}ms forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .slide-left {
+      animation: slideLeft {{ config.get('animation_duration', 500) }}ms ease {{ config.get('animation_delay', 0) }}ms forwards;
+      transform: translateX(-100%);
+    }
+
+    @keyframes slideLeft {
+      to { transform: translateX(0); }
+    }
+
+    .bounce {
+      animation: bounce {{ config.get('animation_duration', 500) }}ms ease {{ config.get('animation_delay', 0) }}ms forwards;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .scale-up {
+      animation: scaleUp {{ config.get('animation_duration', 500) }}ms ease {{ config.get('animation_delay', 0) }}ms forwards;
+      transform: scale(0);
+    }
+
+    @keyframes scaleUp {
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="graphic-box
+    {% if config.get('pulse_enabled') or config.get('force_pulse') %}pulse{% endif %}
+    {% if config.get('animation_type') %}{{ config.get('animation_type') }}{% endif %}
+  ">
+    {% if config.get('image_url') %}
+      <img src="{{ config.get('image_url') }}" alt="Custom Graphic" style="max-width: 100%; max-height: 100%;">
+    {% elif config.get('kick_subcount') is not none %}
+      Kick Subs: {{ config.get('kick_subcount') }}{% if config.get('kick_subgoal') %} / {{ config.get('kick_subgoal') }}{% endif %}
+    {% elif config.get('max_entries') %}
+      <div class="leaderboard-heading">{{ config.get('label') }}</div>
+      {% for i in range(config.get('max_entries')) %}
+        <div>{{ i + 1 }}. Gifter {{ i + 1 }} — {{ 60 - i * 3 }} gifts</div>
+      {% endfor %}
+    {% else %}
+      {{ config.get('label') }}
+    {% endif %}
+  </div>
+</body>
+</html>
